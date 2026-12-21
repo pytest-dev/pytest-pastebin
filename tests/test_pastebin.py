@@ -13,7 +13,7 @@ class TestPasteCapture:
         request: pytest.FixtureRequest,
     ) -> list[str | bytes]:
         pastebinlist: list[str | bytes] = []
-        plugin = request.config.pluginmanager.getplugin("pastebin2")
+        plugin = request.config.pluginmanager.get_plugin("pastebin2")
         monkeypatch.setattr(plugin, "create_new_paste", pastebinlist.append)
         return pastebinlist
 
@@ -98,7 +98,7 @@ class TestPasteCapture:
 class TestPaste:
     @pytest.fixture
     def pastebin(self, request: pytest.FixtureRequest):
-        return request.config.pluginmanager.getplugin("pastebin2")
+        return request.config.pluginmanager.get_plugin("pastebin2")
 
     @pytest.fixture
     def mocked_urlopen_invalid(self, monkeypatch: pytest.MonkeyPatch):
